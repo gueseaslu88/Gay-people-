@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hidden Pics 🔒</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .card {
+      width: min(92%, 420px);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,.35);
+    }
+    h1 { margin: 0 0 10px; font-size: 1.6rem; }
+    p { opacity: .9; margin-bottom: 18px; }
+    .tap {
+      margin: 14px auto 0;
+      width: 180px;
+      height: 180px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.35);
+      transition: transform .08s ease, box-shadow .08s ease;
+    }
+    .tap:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 8px 18px rgba(0,0,0,.35); }
+    .counter { margin-top: 12px; opacity: .8; }/* Popup */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.7);
+  display: none; align-items: center; justify-content: center;
+  z-index: 50;
+}
+.popup {
+  width: min(92%, 420px);
+  background: #111;
+  border-radius: 18px;
+  padding: 26px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.popup h2 { margin: 6px 0 10px; font-size: 2rem; }
+.popup button {
+  margin-top: 16px; padding: 10px 16px; border-radius: 10px;
+  border: none; font-weight: 700; cursor: pointer;
+}
+
+/* Confetti */
+.confetti {
+  position: absolute; width: 8px; height: 14px; opacity: .9;
+  animation: fall 1.8s linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(380px) rotate(720deg); opacity: 0; }
+}
+
+footer { position: fixed; bottom: 10px; opacity: .4; font-size: .75rem; }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔒 Hidden Pics</h1>
+    <p>Touch 3 times to unlock your hidden gallery</p>
+    <div id="tap" class="tap">Tap here</div>
+    <div id="counter" class="counter">0 / 3</div>
+  </div>  <div id="overlay" class="overlay">
+    <div class="popup" id="popup">
+      <h2 id="message">🎉 GOT PRANKED 🎉</h2>
+      <p id="sub">You fell for the triple‑tap unlock 😄</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>  <footer>For fun only 😉</footer>  <script>
+    let taps = 0;
+    const tapBtn = document.getElementById('tap');
+    const counter = document.getElementById('counter');
+    const overlay = document.getElementById('overlay');
+    const popup = document.getElementById('popup');
+
+    // 👉 CUSTOMIZE THE PRANK MESSAGE BELOW (keep it friendly)
+    const MAIN_TEXT = '🎉 GOT PRANKED 🎉';
+    const SUB_TEXT = 'Triple tap unlocked… nothing 😜';
+
+    document.getElementById('message').textContent = MAIN_TEXT;
+    document.getElementById('sub').textContent = SUB_TEXT;
+
+    tapBtn.addEventListener('click', () => {
+      taps++;
+      counter.textContent = `${taps} / 3`;
+      if (taps >= 3) showPopup();
+    });
+
+    function showPopup() {
+      overlay.style.display = 'flex';
+      burstConfetti();
+    }
+
+    function closePopup() {
+      overlay.style.display = 'none';
+      taps = 0;
+      counter.textContent = '0 / 3';
+    }
+
+    function burstConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.top = '-20px';
+        c.style.background = `hsl(${Math.random() * 360}, 90%, 60%)`;
+        c.style.animationDelay = (Math.random() * 0.3) + 's';
+        popup.appendChild(c);
+        setTimeout(() => c.remove(), 2000);
+      }
+    }
+  </script></body>
+  </html>
